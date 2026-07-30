@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – Outflow Decoder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-small">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#1E3A8A" stroke-width="2"/><path d="M7 12h10M12 7v10" stroke="#10B981" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <span class="header-title">Outflow Decoder</span>
+            <span class="version-badge">v2.0</span>
+        </div>
+        <div class="header-right">
+            <span class="welcome-text">Welcome, <strong>Aluko Femi</strong></span>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">Logout</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2>Upload Workbook</h2>
+                <p class="card-desc">Upload one Excel workbook. The system will validate, clean, match and produce the decoded report automatically.</p>
+            </div>
+
+            <!-- Requirements -->
+            <div class="requirements-box">
+                <h3>Workbook Requirements</h3>
+                <div class="req-grid">
+                    <div>
+                        <strong>Required Worksheets</strong>
+                        <ul>
+                            <li><code>statement</code></li>
+                            <li><code>Remita_outflow</code></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>Required Columns</strong>
+                        <ul>
+                            <li><code>statement</code> → Unique ID, Outflow</li>
+                            <li><code>Remita_outflow</code> → Unique ID, Name, Mandate No</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="req-note">Column names are flexible — “Name 1”, “Employee Name”, “Mandate Number” etc. are automatically recognised.</p>
+            </div>
+
+            <!-- Upload zone -->
+            <div id="upload-zone" class="upload-zone">
+                <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.5"><path d="M12 16V4M12 4L8 8M12 4L16 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15V17C3 18.6569 4.34315 20 6 20H18C19.6569 20 21 18.6569 21 17V15" stroke-linecap="round"/></svg>
+                </div>
+                <p class="upload-text"><span class="upload-primary">Drag and Drop</span> or <button type="button" id="browse-btn" class="link-btn">Choose Excel Workbook</button></p>
+                <p class="upload-hint">Supported: .xlsx, .xls · Max 50 MB</p>
+            </div>
+
+            <div id="file-info" class="file-info hidden">
+                <div class="file-info-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span id="selected-filename" class="filename"></span>
+                </div>
+                <button type="button" id="clear-file" class="btn-clear">&times;</button>
+            </div>
+
+            <button type="button" id="start-btn" class="btn btn-primary btn-lg btn-block" disabled>START DECODING</button>
+
+            <!-- Progress panel -->
+            <div id="progress-panel" class="progress-panel hidden">
+                <h3 class="progress-title">Processing Progress</h3>
+                <ul id="progress-list" class="progress-list"></ul>
+            </div>
+
+            <!-- Error panel -->
+            <div id="error-panel" class="error-panel hidden">
+                <div class="error-header">
+                    <div class="error-icon">!</div>
+                    <div>
+                        <h3 id="error-title">Error</h3>
+                        <p id="error-stage" class="error-stage"></p>
+                    </div>
+                </div>
+                <pre id="error-message" class="error-message"></pre>
+                <button type="button" id="retry-btn" class="btn btn-outline btn-sm">Try Again</button>
+            </div>
+
+            <!-- Success panel -->
+            <div id="success-panel" class="success-panel hidden">
+                <div class="success-header">
+                    <div class="success-icon">✓</div>
+                    <div>
+                        <h3>Processing Completed Successfully</h3>
+                        <p>Decoded_Outflow_Report.xlsx has been downloaded.</p>
+                    </div>
+                </div>
+                <div id="balance-banner" class="balance-banner"></div>
+                <div class="summary-grid" id="summary-grid"></div>
+                <div id="warnings-box" class="warnings-box hidden"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>Outflow Decoder v2.0 · Enterprise Reconciliation Platform</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
